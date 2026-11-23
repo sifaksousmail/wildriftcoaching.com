@@ -240,12 +240,11 @@ def validate(root):
                 except ValueError as exc:
                     check(False, f"{name}:{node.line}: invalid JSON-LD: {exc}")
         products = [n for n in schemas if typed(n, "Product")]
-        if name in {"index.html", PRODUCT}:
-            check(len(products) == 1, f"{name}: expected one Product schema")
+        expected_product_count = 1 if name == PRODUCT else 0
+        check(len(products) == expected_product_count,
+              f"{name}: expected {expected_product_count} Product schema nodes")
         for product in products:
-            expected_id = (SITE + "#wild-rift-climb-guide-pdf" if name == "index.html"
-                           else PRODUCT_URL + "#product")
-            check(product.get("@id") == expected_id,
+            check(product.get("@id") == PRODUCT_URL + "#product",
                   f"{name}: Product @id changed")
             check(product.get("url") == PRODUCT_URL, f"{name}: Product URL changed")
             offers = product.get("offers", [])
