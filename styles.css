@@ -191,7 +191,7 @@
     .hero {
       min-height: 90vh; display: flex; flex-direction: column;
       align-items: center; justify-content: center; text-align: center;
-      padding: 4rem 2rem;
+      padding: 2rem;
       background:
         radial-gradient(ellipse at 50% 0%, rgba(26,10,58,0.62) 0%, rgba(10,10,18,0.84) 68%),
         linear-gradient(180deg, rgba(10,10,18,0.18), rgba(10,10,18,0.74));
@@ -377,7 +377,7 @@
       font-size: 13px; font-weight: 500; margin-bottom: 1.5rem;
       letter-spacing: 0.5px;
     }
-    .rank-dot { width: 8px; height: 8px; border-radius: 50%; background: #7c3aed; animation: pulse 1.8s infinite; }
+    .rank-dot { flex: 0 0 8px; height: 8px; border-radius: 50%; background: #7c3aed; animation: pulse 1.8s infinite; }
     @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
     @keyframes navGuideBorderFlow {
       to { background-position: 0 0, 260% 0; }
@@ -406,28 +406,37 @@
     }
     .hero h1 { font-size: 56px; font-weight: 700; line-height: 1.1; margin-bottom: 1rem; }
     .hero h1 span { color: #a78bfa; }
-    .hero p { font-size: 18px; color: #7070a0; max-width: 520px; line-height: 1.7; margin-bottom: 2rem; }
-    .trust-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.35rem; }
-    .trust-badge {
-      border: 1px solid rgba(124,58,237,0.5);
-      background: rgba(15,15,30,0.78);
-      color: #e0e0f0;
-      text-decoration: none;
-      border-radius: 999px;
-      padding: 0.55rem 0.9rem;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      box-shadow: 0 0 22px rgba(124,58,237,0.16);
+    .hero p { font-size: 18px; color: #b9bbd9; max-width: 640px; line-height: 1.55; margin-bottom: 1.5rem; text-wrap: balance; }
+    .coaching-rates,
+    .coaching-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.5rem;
     }
-    .credibility-line {
-      max-width: 680px;
-      margin: -0.9rem auto 1.25rem;
-      color: #aeb8d8;
+    .coaching-rates {
+      margin-bottom: 0.85rem;
+      font-size: clamp(14px, 2vw, 18px);
+      font-weight: 500;
+    }
+    .coaching-rates strong { color: #c4b5fd; }
+    .coaching-links {
+      margin-top: 0.55rem;
       font-size: 14px;
-      line-height: 1.7;
+      font-weight: 600;
     }
-    .urgency-line { color: #c4b5fd; font-size: 14px; font-weight: 600; margin-top: -0.75rem; margin-bottom: 1.35rem; }
+    .coaching-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .coaching-links a,
+    #wild-rift-coaching .section-sub a,
+    #book-coaching .section-sub a {
+      color: #c4b5fd;
+      text-underline-offset: 4px;
+    }
     .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
     .btn-primary {
       background: #7c3aed; color: #fff; border: none;
@@ -1079,7 +1088,7 @@
     flex: 1 1 100%;
     text-align: center;
   }
-  .rank-badge { border-radius: 16px; justify-content: center; flex-wrap: wrap; line-height: 1.4; }
+  .rank-badge { border-radius: 16px; justify-content: center; text-wrap: balance; line-height: 1.4; }
   .hero p, .page-hero p { font-size: 16px; }
   .hero-btns .btn-primary, .hero-btns .btn-secondary { width: 100%; flex-basis: 100%; padding-left: 18px; padding-right: 18px; }
   .stats-row { display: grid; grid-template-columns: 1fr 1fr; }
@@ -1144,11 +1153,6 @@
   .rank-badge {
     font-size: 12px;
     padding: 6px 12px;
-  }
-
-  .trust-badge {
-    font-size: 11px;
-    padding: 0.45rem 0.65rem;
   }
 
   .hero p {
@@ -1372,26 +1376,10 @@ section {
   max-width: 980px;
 }
 
-.hero p {
-  max-width: 640px;
-  color: #9696bc;
-}
-
 .rank-badge {
   background: rgba(15,15,30,0.64);
   border-color: rgba(167,139,250,0.48);
   color: #c4b5fd;
-}
-
-.trust-row {
-  margin-bottom: 1.15rem;
-}
-
-.trust-badge {
-  background: rgba(12,12,22,0.72);
-  border-color: rgba(124,58,237,0.36);
-  box-shadow: none;
-  font-size: 12px;
 }
 
 .stats-row {
@@ -1749,8 +1737,8 @@ section {
 
 @media (max-width: 760px) {
   .hero {
-    padding-top: 3.6rem;
-    padding-bottom: 3rem;
+    padding-block: 1.5rem;
+    min-height: auto;
   }
 
   .hero-logo-system {
@@ -1762,16 +1750,17 @@ section {
     margin-bottom: 1rem;
   }
 
-  .trust-row {
-    margin-bottom: 0.9rem;
-  }
-
   .hero p {
     margin-bottom: 1rem;
   }
 
-  .urgency-line {
-    margin-bottom: 0.8rem;
+  .coaching-rates,
+  .coaching-links {
+    column-gap: 0.75rem;
+  }
+
+  .coaching-links {
+    font-size: 13px;
   }
 
   .hero .hero-btns {
@@ -1860,11 +1849,6 @@ section {
     padding-right: 9px;
   }
 
-  .hero {
-    padding-top: 2.8rem;
-    padding-bottom: 2.5rem;
-  }
-
   .hero-logo-system {
     min-height: 158px;
     margin-bottom: 0.4rem;
@@ -1895,11 +1879,6 @@ section {
     font-size: 12px;
     padding: 6px 12px;
     margin-bottom: 0.8rem;
-  }
-
-  .trust-badge {
-    font-size: 11px;
-    padding: 0.45rem 0.65rem;
   }
 
   .hero p {
