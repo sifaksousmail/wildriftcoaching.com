@@ -998,7 +998,7 @@
 .pdf-section-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.5rem; margin-top: 1rem; }
 .pdf-section-links a { display: inline-flex; align-items: center; min-height: 44px; color: #a78bfa; font-size: 14px; text-underline-offset: 4px; }
 .page-section .self-study-link { margin-top: 1rem; }
-#pdf-self-study { scroll-margin-top: 92px; }
+#pdf-self-study, #pdf-guide-hero-preview { scroll-margin-top: 92px; }
 .breadcrumb { max-width: 980px; margin: 0 auto; padding: 1.25rem 2rem 0; color: #6060a0; font-size: 13px; }
 .breadcrumb a { color: #a78bfa; text-decoration: none; }
 .page-section { padding: 4rem 2rem; max-width: 980px; }
@@ -1017,7 +1017,11 @@
 .article h2[id], .article section[id], .page-section h2[id], #contact-form { scroll-margin-top: 92px; }
 @media (max-width: 980px) {
   .article h2[id], .article section[id], .page-section h2[id],
-  #book-coaching, #coaching-faq, #pdf-guide, #buy-guide, #pdf-self-study, #contact-form { scroll-margin-top: 230px; }
+  #book-coaching, #coaching-faq, #pdf-guide, #buy-guide, #pdf-self-study, #pdf-guide-hero-preview, #contact-form { scroll-margin-top: 230px; }
+}
+@media (max-width: 487px) {
+  /* Leave room for the Buy button when it stacks above the sample. */
+  #pdf-guide-hero-preview { scroll-margin-top: min(300px, 100vh - 4rem); }
 }
 .article h3 { color: #a78bfa; font-size: 19px; margin: 1.6rem 0 0.55rem; }
 .article p, .article li { color: #9090b0; font-size: 16px; line-height: 1.85; }
@@ -1076,6 +1080,10 @@
 @media (max-width: 420px) {
   .hero h1 { font-size: 34px; }
   .page-hero h1, .article h1 { font-size: 28px; }
+  #pdf-guide h2, #pdf-self-study h2 {
+    font-size: clamp(1.25rem, 6.75vw, 1.75rem);
+    overflow-wrap: anywhere;
+  }
   .nav-guide-cta,
   .nav-cta {
     flex-basis: 100%;
