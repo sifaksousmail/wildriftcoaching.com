@@ -433,7 +433,9 @@
     }
     .coaching-links a,
     #wild-rift-coaching .section-sub a,
-    #book-coaching .section-sub a {
+    #book-coaching .section-sub a,
+    #book-coaching .service-desc a,
+    #book-coaching .payment-note a {
       color: #c4b5fd;
       text-underline-offset: 4px;
     }
@@ -574,6 +576,9 @@
     .service-icon { font-size: 24px; margin-bottom: 1rem; }
     .service-name { font-size: 17px; font-weight: 600; color: #e0e0f0; margin-bottom: 0.5rem; }
     .service-desc { font-size: 13px; color: #7070a0; line-height: 1.6; margin-bottom: 1.25rem; }
+    #book-coaching .service-desc { color: #aeb8d8; }
+    #book-coaching .service-desc a,
+    #book-coaching .payment-note a { white-space: nowrap; }
     .service-benefits {
       display: grid;
       gap: 0.45rem;
